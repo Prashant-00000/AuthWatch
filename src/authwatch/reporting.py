@@ -126,6 +126,7 @@ def render_markdown_report(
     parse_result: ParseResult,
     input_file: str,
     log_format: str,
+    triage_notes: dict[str, str] | None = None,
 ) -> str:
     """Render a Markdown incident summary with counts, timeline, and evidence."""
     sev_counts = count_by_severity(alerts)
@@ -206,8 +207,9 @@ def render_markdown_report(
                 f"- **Recommended action:** {alert.recommended_action}",
             ]
         )
-        if alert.triage_note:
-            lines.append(f"- **Triage summary (LLM-generated):** {alert.triage_note}")
+        note = (triage_notes or {}).get(alert.id) or alert.triage_note
+        if note:
+            lines.append(f"- **Triage summary (optional LLM summary layer):** {note}")
         lines.extend(["", "**Evidence:**", "", "```text", *alert.evidence, "```", ""])
 
     return "\n".join(lines).rstrip() + "\n"
@@ -219,6 +221,7 @@ def write_reports(
     parse_result: ParseResult,
     input_file: str,
     log_format: str,
+    triage_notes: dict[str, str] | None = None,
 ) -> ReportPaths:
     """Write JSON, CSV, and Markdown reports into ``out_dir``."""
     target_dir = Path(out_dir)
@@ -231,7 +234,13 @@ def write_reports(
     write_json_report(json_path, alerts, parse_result, input_file, log_format)
     write_csv_report(csv_path, alerts)
     md_path.write_text(
-        render_markdown_report(alerts, parse_result, input_file, log_format),
+        render_markdown_report(
+            alerts,
+            parse_result,
+            input_file,
+            log_format,
+            triage_notes=triage_notes,
+        ),
         encoding="utf-8",
     )
     return ReportPaths(json_path=json_path, csv_path=csv_path, markdown_path=md_path)

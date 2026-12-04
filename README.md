@@ -171,6 +171,18 @@ False Positives: None. False Negatives: None.
 - **Real Windows CSV exports vary:** Event Viewer, `Get-WinEvent | Export-Csv`, and SIEM CSV exports often differ in column naming (`IpAddress` vs `Source Network Address` or nested XML `Message` text). Unmapped formats will have missing fields or skipped rows unless normalized to the expected CSV columns first.
 - **No cross-source correlation or year inference:** Linux BSD syslog omits the calendar year (relying on `--year`), and each `analyze` invocation inspects one file without correlating an attacker across Linux and Windows hosts simultaneously.
 
+## Optional LLM Triage Summary Layer (`--llm-summary`)
+
+`analyze --llm-summary` is an **optional post-detection summary layer** (off by default). When enabled, it reads an API key from `AUTHWATCH_LLM_API_KEY` or `OPENAI_API_KEY` (never hardcoded) and sends each alert's structured summary fields (excluding raw log lines) to an OpenAI-compatible chat-completions endpoint (`AUTHWATCH_LLM_URL`, `AUTHWATCH_LLM_MODEL`) to append a short plain-English triage note to `incident_report.md`.
+
+- `authwatch` runs completely offline without `--llm-summary`.
+- Enabling `--llm-summary` never alters detection rules, alert counts, severities, `alerts.json`, or `alerts.csv`.
+
+```bash
+export AUTHWATCH_LLM_API_KEY="your-key-here"
+python -m authwatch analyze --input data/auth.log --format linux --year 2026 --llm-summary
+```
+
 ## Development
 
 ```bash

@@ -67,6 +67,15 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="Only include alerts at or above this severity level.",
     )
+    analyze_parser.add_argument(
+        "--llm-summary",
+        action="store_true",
+        default=False,
+        help=(
+            "Optional summary layer: send structured alert fields to an LLM to add "
+            "plain-English triage notes to incident_report.md (requires API key env var)."
+        ),
+    )
 
     # generate
     gen_parser = subparsers.add_parser(
@@ -110,12 +119,19 @@ def _run_analyze(args: argparse.Namespace) -> int:
     parse_result = parse_file(args.input, args.format, year=args.year)
     engine = DetectionEngine(config=config, blocklist_path=args.blocklist)
     alerts = engine.run(parse_result.events, min_severity=args.min_severity)
+    triage_notes: dict[str, str] | None = None
+    if getattr(args, "llm_summary", False):
+        from authwatch.llm_summary import generate_triage_notes
+
+        triage_notes = generate_triage_notes(alerts)
+
     report_paths = write_reports(
         out_dir=Path(args.out),
         alerts=alerts,
         parse_result=parse_result,
         input_file=args.input,
         log_format=args.format,
+        triage_notes=triage_notes,
     )
     print(
         format_console_summary(
