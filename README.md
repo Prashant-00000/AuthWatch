@@ -189,3 +189,5 @@ python -m authwatch analyze --input data/auth.log --format linux --year 2026 --l
 ruff check .
 pytest
 ```
+#   A u t h W a t c h  
+ 
