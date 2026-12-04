@@ -1,0 +1,97 @@
+{
+  "seed": 42,
+  "year": 2026,
+  "note": "Synthetic ground truth using RFC 5737 documentation IPs only.",
+  "scenarios": [
+    {
+      "id": "linux-bf-1",
+      "format": "linux",
+      "scenario_type": "brute_force",
+      "expected_rule": "R001",
+      "source_ip": "203.0.113.10",
+      "start_time": "2026-03-10T10:15:00",
+      "end_time": "2026-03-10T10:15:33"
+    },
+    {
+      "id": "linux-spray-1",
+      "format": "linux",
+      "scenario_type": "password_spray",
+      "expected_rule": "R002",
+      "source_ip": "203.0.113.25",
+      "start_time": "2026-03-10T11:30:00",
+      "end_time": "2026-03-10T11:33:45"
+    },
+    {
+      "id": "linux-comp-1",
+      "format": "linux",
+      "scenario_type": "success_after_failures",
+      "expected_rule": "R003",
+      "source_ip": "203.0.113.42",
+      "start_time": "2026-03-10T13:00:00",
+      "end_time": "2026-03-10T13:08:30"
+    },
+    {
+      "id": "linux-priv-1",
+      "format": "linux",
+      "scenario_type": "privileged_group_add",
+      "expected_rule": "R004",
+      "source_ip": "",
+      "start_time": "2026-03-10T14:30:00",
+      "end_time": "2026-03-10T14:30:15"
+    },
+    {
+      "id": "linux-offhours-1",
+      "format": "linux",
+      "scenario_type": "off_hours_login",
+      "expected_rule": "R005",
+      "source_ip": "198.51.100.77",
+      "start_time": "2026-03-10T02:15:12",
+      "end_time": "2026-03-10T02:15:12"
+    },
+    {
+      "id": "windows-bf-1",
+      "format": "windows",
+      "scenario_type": "brute_force",
+      "expected_rule": "R001",
+      "source_ip": "203.0.113.10",
+      "start_time": "2026-03-10T10:15:00",
+      "end_time": "2026-03-10T10:15:33"
+    },
+    {
+      "id": "windows-spray-1",
+      "format": "windows",
+      "scenario_type": "password_spray",
+      "expected_rule": "R002",
+      "source_ip": "203.0.113.25",
+      "start_time": "2026-03-10T11:30:00",
+      "end_time": "2026-03-10T11:33:45"
+    },
+    {
+      "id": "windows-comp-1",
+      "format": "windows",
+      "scenario_type": "success_after_failures",
+      "expected_rule": "R003",
+      "source_ip": "203.0.113.42",
+      "start_time": "2026-03-10T13:00:00",
+      "end_time": "2026-03-10T13:08:30"
+    },
+    {
+      "id": "windows-priv-1",
+      "format": "windows",
+      "scenario_type": "privileged_group_add",
+      "expected_rule": "R004",
+      "source_ip": "",
+      "start_time": "2026-03-10T14:30:00",
+      "end_time": "2026-03-10T14:30:15"
+    },
+    {
+      "id": "windows-offhours-1",
+      "format": "windows",
+      "scenario_type": "off_hours_login",
+      "expected_rule": "R005",
+      "source_ip": "198.51.100.77",
+      "start_time": "2026-03-10T02:15:12",
+      "end_time": "2026-03-10T02:15:12"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+Mar 10 02:15:12 bastion01 sshd[7252]: Accepted password for ops_lead from 198.51.100.77 port 59526 ssh2
+Mar 10 08:30:01 bastion01 sshd[8668]: Accepted publickey for mallory from 198.51.100.13 port 57338 ssh2
+Mar 10 08:54:15 bastion01 sshd[5119]: Accepted publickey for niaj from 198.51.100.18 port 58128 ssh2
+Mar 10 09:05:06 bastion01 sshd[1188]: Accepted password for alice from 192.0.2.10 port 62291 ssh2
+Mar 10 09:10:00 bastion01 sshd[2876]: Failed password for alice from 198.51.100.10 port 62338 ssh2
+Mar 10 08:45:00 bastion01 cron[900]: (root) CMD (run-parts)
+Mar 10 09:10:08 bastion01 sshd[9797]: Failed password for alice from 198.51.100.10 port 64604 ssh2
+Mar 10 09:10:21 bastion01 sshd[5371]: Accepted password for alice from 198.51.100.10 port 61003 ssh2
+Mar 10 09:18:47 bastion01 sshd[6573]: Accepted publickey for dave from 198.51.100.14 port 43655 ssh2
+Mar 10 09:35:36 bastion01 sshd[5808]: Accepted password for bob from 192.0.2.10 port 54246 ssh2
+Mar 10 09:42:47 bastion01 sshd[3591]: Accepted publickey for bob from 198.51.100.31 port 54867 ssh2
+Mar 10 10:05:19 bastion01 sshd[1053]: Accepted password for carol from 192.0.2.10 port 63661 ssh2
+Mar 10 10:06:05 bastion01 sshd[5315]: Accepted publickey for rupert from 198.51.100.27 port 56403 ssh2
+Mar 10 10:15:00 bastion01 sshd[3927]: Failed password for invalid user admin from 203.0.113.10 port 56635 ssh2
+Mar 10 10:15:03 bastion01 sshd[2743]: Failed password for invalid user admin from 203.0.113.10 port 60489 ssh2
+Mar 10 10:15:06 bastion01 sshd[5889]: Failed password for invalid user admin from 203.0.113.10 port 60937 ssh2
+Mar 10 10:15:09 bastion01 sshd[9317]: Failed password for invalid user admin from 203.0.113.10 port 59954 ssh2
+Mar 10 10:15:12 bastion01 sshd[4258]: Failed password for invalid user admin from 203.0.113.10 port 45008 ssh2
+Mar 10 10:15:15 bastion01 sshd[7126]: Failed password for invalid user admin from 203.0.113.10 port 64985 ssh2
+Mar 10 10:15:18 bastion01 sshd[3646]: Failed password for invalid user admin from 203.0.113.10 port 57674 ssh2
+Mar 10 10:15:21 bastion01 sshd[9689]: Failed password for invalid user admin from 203.0.113.10 port 40018 ssh2
+Mar 10 10:15:24 bastion01 sshd[6310]: Failed password for invalid user admin from 203.0.113.10 port 56010 ssh2
+Mar 10 10:15:27 bastion01 sshd[1319]: Failed password for invalid user admin from 203.0.113.10 port 43665 ssh2
+Mar 10 10:15:30 bastion01 sshd[6947]: Failed password for invalid user admin from 203.0.113.10 port 50076 ssh2
+Mar 10 10:15:33 bastion01 sshd[4923]: Failed password for invalid user admin from 203.0.113.10 port 41898 ssh2
+Mar 10 10:30:02 bastion01 sshd[4946]: Accepted publickey for judy from 198.51.100.23 port 58591 ssh2
+Mar 10 10:35:40 bastion01 sshd[2290]: Accepted password for dave from 192.0.2.10 port 42806 ssh2
+Mar 10 10:54:13 bastion01 sshd[8962]: Accepted publickey for alice from 198.51.100.12 port 42267 ssh2
+Mar 10 11:00:00 bastion01 sshd[9727]: Failed password for erin from 192.0.2.10 port 44120 ssh2
+Mar 10 11:00:12 bastion01 sshd[3103]: Accepted password for erin from 192.0.2.10 port 61618 ssh2
+Mar 10 11:05:24 bastion01 sshd[8787]: Accepted password for erin from 192.0.2.10 port 58015 ssh2
+Mar 10 11:10:00 bastion01 sshd[3705]: Failed password for bob from 198.51.100.11 port 48685 ssh2
+Mar 10 11:10:08 bastion01 sshd[9645]: Failed password for bob from 198.51.100.11 port 59876 ssh2
+Mar 10 11:10:16 bastion01 sshd[7932]: Failed password for bob from 198.51.100.11 port 46940 ssh2
+Mar 10 11:10:29 bastion01 sshd[9835]: Accepted password for bob from 198.51.100.11 port 64748 ssh2
+Mar 10 11:18:38 bastion01 sshd[4295]: Accepted publickey for dave from 198.51.100.26 port 63361 ssh2
+Mar 10 11:20:00 bastion01 sshd[6107]: Failed password for frank from 192.0.2.10 port 53074 ssh2
+Mar 10 11:20:12 bastion01 sshd[7118]: Accepted password for frank from 192.0.2.10 port 54355 ssh2
+Mar 10 11:30:00 bastion01 sshd[9479]: Failed password for alice from 203.0.113.25 port 54794 ssh2
+Mar 10 11:31:15 bastion01 sshd[2982]: Failed password for bob from 203.0.113.25 port 48123 ssh2
+Mar 10 11:32:30 bastion01 sshd[4681]: Failed password for carol from 203.0.113.25 port 42098 ssh2
+Mar 10 11:33:45 bastion01 sshd[6539]: Failed password for dave from 203.0.113.25 port 40689 ssh2
+Mar 10 11:35:37 bastion01 sshd[4770]: Accepted password for frank from 192.0.2.10 port 59282 ssh2
+Mar 10 11:42:12 bastion01 sshd[4608]: Accepted publickey for alice from 198.51.100.27 port 40235 ssh2
+Mar 10 12:05:13 bastion01 sshd[2163]: Accepted password for grace from 192.0.2.10 port 63194 ssh2
+Mar 10 12:06:44 bastion01 sshd[1964]: Accepted publickey for niaj from 198.51.100.30 port 47501 ssh2
+Mar 10 12:30:14 bastion01 sshd[2104]: Accepted publickey for ivan from 198.51.100.23 port 41029 ssh2
+Mar 10 12:35:05 bastion01 sshd[6413]: Accepted password for heidi from 192.0.2.10 port 42321 ssh2
+Mar 10 12:54:17 bastion01 sshd[9423]: Accepted publickey for heidi from 198.51.100.28 port 47798 ssh2
+Mar 10 13:00:00 bastion01 sshd[5562]: Failed password for deploy from 203.0.113.42 port 61921 ssh2
+Mar 10 13:02:05 bastion01 sshd[8953]: Failed password for deploy from 203.0.113.42 port 47020 ssh2
+Mar 10 13:04:10 bastion01 sshd[9834]: Failed password for deploy from 203.0.113.42 port 44335 ssh2
+Mar 10 13:05:03 bastion01 sshd[8744]: Accepted password for ivan from 192.0.2.10 port 47962 ssh2
+Mar 10 13:06:15 bastion01 sshd[8749]: Failed password for deploy from 203.0.113.42 port 53338 ssh2
+Mar 10 13:08:20 bastion01 sshd[4119]: Failed password for deploy from 203.0.113.42 port 43090 ssh2
+Mar 10 13:08:30 bastion01 sshd[2588]: Accepted password for deploy from 203.0.113.42 port 61593 ssh2
+Mar 10 13:10:00 bastion01 sshd[8062]: Failed password for carol from 198.51.100.12 port 51609 ssh2
+Mar 10 13:10:13 bastion01 sshd[7939]: Accepted password for carol from 198.51.100.12 port 53470 ssh2
+Mar 10 13:18:48 bastion01 sshd[8651]: Accepted publickey for olivia from 198.51.100.10 port 63890 ssh2
+Mar 10 13:35:15 bastion01 sshd[1887]: Accepted password for judy from 192.0.2.10 port 62064 ssh2
+Mar 10 13:42:44 bastion01 sshd[2612]: Accepted publickey for olivia from 198.51.100.15 port 41986 ssh2
+Mar 10 14:05:19 bastion01 sshd[7596]: Accepted password for mallory from 192.0.2.10 port 63862 ssh2
+Mar 10 14:06:17 bastion01 sshd[6559]: Accepted publickey for grace from 198.51.100.20 port 43580 ssh2
+Mar 10 14:30:00 bastion01 useradd[5073]: new user: name=svc_temp, UID=1294, GID=1294, home=/home/svc_temp, shell=/bin/bash
+Mar 10 14:30:15 bastion01 usermod[9786]: add 'svc_temp' to group 'sudo'
+Mar 10 14:30:48 bastion01 sshd[3296]: Accepted publickey for carol from 198.51.100.16 port 53824 ssh2
+Mar 10 14:35:06 bastion01 sshd[4006]: Accepted password for niaj from 192.0.2.10 port 49127 ssh2
+Mar 10 14:54:05 bastion01 sshd[8579]: Accepted publickey for frank from 198.51.100.13 port 48185 ssh2
+Mar 10 15:05:15 bastion01 sshd[2235]: Accepted password for olivia from 192.0.2.10 port 54520 ssh2
+Mar 10 15:10:00 bastion01 sshd[2604]: Failed password for dave from 198.51.100.13 port 41657 ssh2
+Mar 10 15:10:08 bastion01 sshd[9856]: Failed password for dave from 198.51.100.13 port 40483 ssh2
+Mar 10 15:10:21 bastion01 sshd[2528]: Accepted password for dave from 198.51.100.13 port 64692 ssh2
+Mar 10 15:18:22 bastion01 sshd[4872]: Accepted publickey for grace from 198.51.100.13 port 45449 ssh2
+Mar 10 15:35:07 bastion01 sshd[7658]: Accepted password for peggy from 192.0.2.10 port 55913 ssh2
+Mar 10 15:42:38 bastion01 sshd[8886]: Accepted publickey for peggy from 198.51.100.21 port 47004 ssh2
+Mar 10 15:45:00 bastion01 usermod[7570]: add 'carol' to group 'developers'
+Mar 10 16:06:46 bastion01 sshd[3697]: Accepted publickey for erin from 198.51.100.11 port 52418 ssh2
+TRUNCATED_SYSLOG_LINE_CORRUPTED

@@ -1,0 +1,38 @@
+# Example configuration for authwatch.
+# All values shown below match the built-in defaults.
+
+[engine]
+# Quiet gap (in seconds) before a new burst from the same rule/IP starts a new alert.
+quiet_gap_seconds = 300
+
+# IPs or CIDRs exempted from R001 (brute force), R002 (password spray), and R005 (off-hours).
+# Example: authorized vulnerability scanners or jump hosts using RFC 5737 documentation IPs.
+allowlist = [
+  # "198.51.100.50",
+  # "192.0.2.128/28",
+]
+
+[rules.r001_brute_force]
+# Minimum failed logins from one source IP within the sliding window.
+threshold = 5
+window_seconds = 120
+
+[rules.r002_password_spray]
+# Minimum distinct usernames failed from one source IP within the sliding window.
+threshold = 4
+window_seconds = 300
+
+[rules.r003_success_after_failures]
+# Minimum failures for the same IP + username before a successful login triggers CRITICAL.
+threshold = 5
+window_seconds = 600
+
+[rules.r004_privileged_change]
+# Group names treated as privileged when a user is added to them.
+privileged_groups = ["sudo", "wheel", "Administrators", "Domain Admins"]
+
+[rules.r005_off_hours]
+enabled = true
+business_hours_start = "08:00"
+business_hours_end = "18:00"
+check_weekends = false

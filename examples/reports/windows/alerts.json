@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-04T01:09:35Z",
+  "input_file": "data/windows_security.csv",
+  "format": "windows",
+  "total_lines": 80,
+  "parsed_events": 79,
+  "skipped_lines": 1,
+  "alert_count": 5,
+  "counts_by_severity": {
+    "critical": 1,
+    "high": 3,
+    "medium": 0,
+    "low": 1
+  },
+  "alerts": [
+    {
+      "id": "ALT-0001",
+      "rule_id": "R005",
+      "title": "Off-hours login by ops_lead from 198.51.100.77",
+      "severity": "low",
+      "mitre_technique": "T1078",
+      "first_seen": "2026-03-10T02:15:12",
+      "last_seen": "2026-03-10T02:15:12",
+      "source_ip": "198.51.100.77",
+      "usernames": [
+        "ops_lead"
+      ],
+      "event_count": 1,
+      "evidence": [
+        "2026-03-10T02:15:12Z,4624,CORP\\ops_lead,198.51.100.77,10,DC01,,"
+      ],
+      "recommended_action": "Confirm with the user whether the off-hours login was expected (e.g. travel or on-call maintenance); review source IP and subsequent session commands."
+    },
+    {
+      "id": "ALT-0002",
+      "rule_id": "R001",
+      "title": "Brute force attempt from 203.0.113.10",
+      "severity": "high",
+      "mitre_technique": "T1110.001",
+      "first_seen": "2026-03-10T10:15:00",
+      "last_seen": "2026-03-10T10:15:33",
+      "source_ip": "203.0.113.10",
+      "usernames": [
+        "admin"
+      ],
+      "event_count": 12,
+      "evidence": [
+        "2026-03-10T10:15:00Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:03Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:06Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:09Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:12Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:15Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:18Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:21Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:24Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "2026-03-10T10:15:27Z,4625,CORP\\admin,203.0.113.10,3,DC01,,",
+        "+2 more"
+      ],
+      "recommended_action": "Block or rate-limit the source IP at the perimeter/firewall, verify whether any targeted accounts logged in successfully, and enforce MFA/lockout policies."
+    },
+    {
+      "id": "ALT-0003",
+      "rule_id": "R002",
+      "title": "Password spraying from 203.0.113.25",
+      "severity": "high",
+      "mitre_technique": "T1110.003",
+      "first_seen": "2026-03-10T11:30:00",
+      "last_seen": "2026-03-10T11:33:45",
+      "source_ip": "203.0.113.25",
+      "usernames": [
+        "alice",
+        "bob",
+        "carol",
+        "dave"
+      ],
+      "event_count": 4,
+      "evidence": [
+        "2026-03-10T11:30:00Z,4625,CORP\\alice,203.0.113.25,3,DC01,,",
+        "2026-03-10T11:31:15Z,4625,CORP\\bob,203.0.113.25,3,DC01,,",
+        "2026-03-10T11:32:30Z,4625,CORP\\carol,203.0.113.25,3,DC01,,",
+        "2026-03-10T11:33:45Z,4625,CORP\\dave,203.0.113.25,3,DC01,,"
+      ],
+      "recommended_action": "Block the spraying source IP, check targeted accounts for anomalous logins, and notify affected users to rotate weak or shared passwords."
+    },
+    {
+      "id": "ALT-0004",
+      "rule_id": "R003",
+      "title": "Possible compromise: deploy logged in from 203.0.113.42 after failures",
+      "severity": "critical",
+      "mitre_technique": "T1110 / T1078",
+      "first_seen": "2026-03-10T13:00:00",
+      "last_seen": "2026-03-10T13:08:30",
+      "source_ip": "203.0.113.42",
+      "usernames": [
+        "deploy"
+      ],
+      "event_count": 6,
+      "evidence": [
+        "2026-03-10T13:00:00Z,4625,CORP\\deploy,203.0.113.42,10,DC01,,",
+        "2026-03-10T13:02:05Z,4625,CORP\\deploy,203.0.113.42,10,DC01,,",
+        "2026-03-10T13:04:10Z,4625,CORP\\deploy,203.0.113.42,10,DC01,,",
+        "2026-03-10T13:06:15Z,4625,CORP\\deploy,203.0.113.42,10,DC01,,",
+        "2026-03-10T13:08:20Z,4625,CORP\\deploy,203.0.113.42,10,DC01,,",
+        "2026-03-10T13:08:30Z,4624,CORP\\deploy,203.0.113.42,10,DC01,,"
+      ],
+      "recommended_action": "Treat as potential account compromise: terminate active sessions for the user, force an immediate password reset, inspect post-login activity, and block the source IP."
+    },
+    {
+      "id": "ALT-0005",
+      "rule_id": "R004",
+      "title": "Account/privilege change for svc_temp on DC01",
+      "severity": "high",
+      "mitre_technique": "T1098 / T1136.001",
+      "first_seen": "2026-03-10T14:30:00",
+      "last_seen": "2026-03-10T14:30:15",
+      "source_ip": "",
+      "usernames": [
+        "svc_temp"
+      ],
+      "event_count": 2,
+      "evidence": [
+        "2026-03-10T14:30:00Z,4720,CORP\\svc_temp,-,2,DC01,,",
+        "2026-03-10T14:30:15Z,4732,Administrators,-,2,DC01,Administrators,\"CN=svc_temp,CN=Users,DC=corp,DC=example\""
+      ],
+      "recommended_action": "Verify with change management or system owners whether the account creation or privileged group modification was authorized; disable unauthorized accounts immediately."
+    }
+  ]
+}

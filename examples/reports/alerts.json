@@ -1,0 +1,129 @@
+{
+  "generated_at": "2026-12-04T01:09:34Z",
+  "input_file": "data/auth.log",
+  "format": "linux",
+  "total_lines": 78,
+  "parsed_events": 76,
+  "skipped_lines": 2,
+  "alert_count": 5,
+  "counts_by_severity": {
+    "critical": 1,
+    "high": 3,
+    "medium": 0,
+    "low": 1
+  },
+  "alerts": [
+    {
+      "id": "ALT-0001",
+      "rule_id": "R005",
+      "title": "Off-hours login by ops_lead from 198.51.100.77",
+      "severity": "low",
+      "mitre_technique": "T1078",
+      "first_seen": "2026-03-10T02:15:12",
+      "last_seen": "2026-03-10T02:15:12",
+      "source_ip": "198.51.100.77",
+      "usernames": [
+        "ops_lead"
+      ],
+      "event_count": 1,
+      "evidence": [
+        "Mar 10 02:15:12 bastion01 sshd[7252]: Accepted password for ops_lead from 198.51.100.77 port 59526 ssh2"
+      ],
+      "recommended_action": "Confirm with the user whether the off-hours login was expected (e.g. travel or on-call maintenance); review source IP and subsequent session commands."
+    },
+    {
+      "id": "ALT-0002",
+      "rule_id": "R001",
+      "title": "Brute force attempt from 203.0.113.10",
+      "severity": "high",
+      "mitre_technique": "T1110.001",
+      "first_seen": "2026-03-10T10:15:00",
+      "last_seen": "2026-03-10T10:15:33",
+      "source_ip": "203.0.113.10",
+      "usernames": [
+        "admin"
+      ],
+      "event_count": 12,
+      "evidence": [
+        "Mar 10 10:15:00 bastion01 sshd[3927]: Failed password for invalid user admin from 203.0.113.10 port 56635 ssh2",
+        "Mar 10 10:15:03 bastion01 sshd[2743]: Failed password for invalid user admin from 203.0.113.10 port 60489 ssh2",
+        "Mar 10 10:15:06 bastion01 sshd[5889]: Failed password for invalid user admin from 203.0.113.10 port 60937 ssh2",
+        "Mar 10 10:15:09 bastion01 sshd[9317]: Failed password for invalid user admin from 203.0.113.10 port 59954 ssh2",
+        "Mar 10 10:15:12 bastion01 sshd[4258]: Failed password for invalid user admin from 203.0.113.10 port 45008 ssh2",
+        "Mar 10 10:15:15 bastion01 sshd[7126]: Failed password for invalid user admin from 203.0.113.10 port 64985 ssh2",
+        "Mar 10 10:15:18 bastion01 sshd[3646]: Failed password for invalid user admin from 203.0.113.10 port 57674 ssh2",
+        "Mar 10 10:15:21 bastion01 sshd[9689]: Failed password for invalid user admin from 203.0.113.10 port 40018 ssh2",
+        "Mar 10 10:15:24 bastion01 sshd[6310]: Failed password for invalid user admin from 203.0.113.10 port 56010 ssh2",
+        "Mar 10 10:15:27 bastion01 sshd[1319]: Failed password for invalid user admin from 203.0.113.10 port 43665 ssh2",
+        "+2 more"
+      ],
+      "recommended_action": "Block or rate-limit the source IP at the perimeter/firewall, verify whether any targeted accounts logged in successfully, and enforce MFA/lockout policies."
+    },
+    {
+      "id": "ALT-0003",
+      "rule_id": "R002",
+      "title": "Password spraying from 203.0.113.25",
+      "severity": "high",
+      "mitre_technique": "T1110.003",
+      "first_seen": "2026-03-10T11:30:00",
+      "last_seen": "2026-03-10T11:33:45",
+      "source_ip": "203.0.113.25",
+      "usernames": [
+        "alice",
+        "bob",
+        "carol",
+        "dave"
+      ],
+      "event_count": 4,
+      "evidence": [
+        "Mar 10 11:30:00 bastion01 sshd[9479]: Failed password for alice from 203.0.113.25 port 54794 ssh2",
+        "Mar 10 11:31:15 bastion01 sshd[2982]: Failed password for bob from 203.0.113.25 port 48123 ssh2",
+        "Mar 10 11:32:30 bastion01 sshd[4681]: Failed password for carol from 203.0.113.25 port 42098 ssh2",
+        "Mar 10 11:33:45 bastion01 sshd[6539]: Failed password for dave from 203.0.113.25 port 40689 ssh2"
+      ],
+      "recommended_action": "Block the spraying source IP, check targeted accounts for anomalous logins, and notify affected users to rotate weak or shared passwords."
+    },
+    {
+      "id": "ALT-0004",
+      "rule_id": "R003",
+      "title": "Possible compromise: deploy logged in from 203.0.113.42 after failures",
+      "severity": "critical",
+      "mitre_technique": "T1110 / T1078",
+      "first_seen": "2026-03-10T13:00:00",
+      "last_seen": "2026-03-10T13:08:30",
+      "source_ip": "203.0.113.42",
+      "usernames": [
+        "deploy"
+      ],
+      "event_count": 6,
+      "evidence": [
+        "Mar 10 13:00:00 bastion01 sshd[5562]: Failed password for deploy from 203.0.113.42 port 61921 ssh2",
+        "Mar 10 13:02:05 bastion01 sshd[8953]: Failed password for deploy from 203.0.113.42 port 47020 ssh2",
+        "Mar 10 13:04:10 bastion01 sshd[9834]: Failed password for deploy from 203.0.113.42 port 44335 ssh2",
+        "Mar 10 13:06:15 bastion01 sshd[8749]: Failed password for deploy from 203.0.113.42 port 53338 ssh2",
+        "Mar 10 13:08:20 bastion01 sshd[4119]: Failed password for deploy from 203.0.113.42 port 43090 ssh2",
+        "Mar 10 13:08:30 bastion01 sshd[2588]: Accepted password for deploy from 203.0.113.42 port 61593 ssh2"
+      ],
+      "recommended_action": "Treat as potential account compromise: terminate active sessions for the user, force an immediate password reset, inspect post-login activity, and block the source IP."
+    },
+    {
+      "id": "ALT-0005",
+      "rule_id": "R004",
+      "title": "Account/privilege change for svc_temp on bastion01",
+      "severity": "high",
+      "mitre_technique": "T1098 / T1136.001",
+      "first_seen": "2026-03-10T14:30:00",
+      "last_seen": "2026-03-10T14:30:15",
+      "source_ip": "",
+      "usernames": [
+        "svc_temp"
+      ],
+      "event_count": 2,
+      "evidence": [
+        "Mar 10 14:30:00 bastion01 useradd[5073]: new user: name=svc_temp, UID=1294, GID=1294, home=/home/svc_temp, shell=/bin/bash",
+        "Mar 10 14:30:15 bastion01 usermod[9786]: add 'svc_temp' to group 'sudo'"
+      ],
+      "recommended_action": "Verify with change management or system owners whether the account creation or privileged group modification was authorized; disable unauthorized accounts immediately."
+    }
+  ]
+}
